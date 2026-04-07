@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: event-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: NOTIFICATION_DAYS_BEFORE
+        value: 1
+      - key: NOTIFICATION_MINUTES_BEFORE
+        value: 10
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
